@@ -1,5 +1,5 @@
 /**
- * Owners' / stables' silks from the Figma "Silk" component (130 PNGs, transparent, 396x336), by name.
+ * Owners' / stables' silks from the Figma "Silk" component (137 PNGs, transparent, 396x336), by name.
  * A horse's race JSON `silks` holds one of these names; "" = no silks.
  */
 const files = import.meta.glob("../assets/silks/*.png", { query: "?url", import: "default", eager: true }) as Record<string, string>;
@@ -44,11 +44,14 @@ export const SILKS: readonly (readonly [name: string, file: string])[] = [
   ["Goliath 2", "goliath-2"],
   ["Green Farm", "green-farm"],
   ["Hasegawa Morimasa", "hasegawa-morimasa"],
+  ["Hasegawa Yuji", "hasegawa-yuji"],
+  ["Henny Geist", "henny-geist"],
   ["Hiroo", "hiroo"],
   ["Hirosaki Toshihiro", "hirosaki-toshihiro"],
   ["Hishi", "hishi"],
   ["Ho O", "ho-o"],
   ["Insel", "insel"],
+  ["Invincible Papa", "invincible-papa"],
   ["Ishikawa Tatsue", "ishikawa-tatsue"],
   ["Juddmonte", "juddmonte"],
   ["June", "june"],
@@ -63,7 +66,9 @@ export const SILKS: readonly (readonly [name: string, file: string])[] = [
   ["Logi", "logi"],
   ["Lord", "lord"],
   ["M's", "m-s"],
+  ["Maeda Kodai", "maeda-kodai"],
   ["Maeda Koji", "maeda-koji"],
+  ["Maeda Koki", "maeda-koki"],
   ["Maeda Shinji", "maeda-shinji"],
   ["Maeda Yoko", "maeda-yoko"],
   ["Makoto Kaneko", "makoto-kaneko"],
@@ -114,6 +119,7 @@ export const SILKS: readonly (readonly [name: string, file: string])[] = [
   ["Takeda Toshihisa", "takeda-toshihisa"],
   ["Teao", "teao"],
   ["Teao 2", "teao-2"],
+  ["Tenka Jo", "tenka-jo"],
   ["Terada Toshio", "terada-toshio"],
   ["Tesoro", "tesoro"],
   ["Three H", "three-h"],
@@ -133,9 +139,10 @@ export const SILKS: readonly (readonly [name: string, file: string])[] = [
   ["Yamanin", "yamanin"],
   ["Yasuhara Koji", "yasuhara-koji"],
   ["Yoshida Chizu", "yoshida-chizu"],
+  ["Yoshida Haruya", "yoshida-haruya"],
   ["Yoshida Katsumi", "yoshida-katsumi"],
   ["Yoshida Kazumi", "yoshida-kazumi"],
-  ["Yoshida Teruya", "yoshida-teruya"]
+  ["Yoshida Teruya", "yoshida-teruya"],
 ];
 
 const byName = new Map(SILKS.map(([name, file]) => [name, files[`../assets/silks/${file}.png`]]));
