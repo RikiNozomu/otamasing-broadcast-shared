@@ -20,11 +20,12 @@ Both apps install it straight from GitHub by tag:
 | `components/BgVideo` | สนทนาม้าซิ่ง navy tile background (an image strip moved by a transform, no video), kept in step from the clock |
 | `components/Logo` | all-white สนทนาม้าซิ่ง logo |
 | `components/WeatherLogo` | Figma weather logos (sunny, cloudy, rain, snow) |
-| `components/Silks`, `components/SilksPicker` | owner / stable silks pictures (137 PNGs from the Figma "Silk" component) and the dock picker; list in `lib/silks` |
+| `components/Silks`, `components/SilksPicker` | owner / stable silks pictures (PNGs from the Figma "Silk" component, on the shared site, see below) and the dock picker; `lib/silks` (`silksUrl`, `useSilks`) |
 | `components/Flag` | flag by ISO code, MIHO / RITTO badges |
 | `components/FitText`, `Button`, `Switch`, `Section`, `PageButtons` | small UI pieces of the dock and overlay |
 | `data` | plain-JS lists used by the race JSON schema: `SCHEMES`, `WEATHERS`, `WEATHER_KEYS` |
 | `lib/colors` | number and draw colour schemes (JRA, US, HK, GB, FR, custom), grade and Fav colours |
+| `lib/manifest` | reads the shared site's `manifest.json` (`useManifest`, `loadManifest`, `sharedUrl`) |
 | `lib/nations`, `lib/flags`, `lib/weather`, `lib/cycle`, `lib/cx`, `lib/download` | shared data and helpers |
 | `assets/*` | the raw files (logo SVG, weather SVGs, background video) |
 
@@ -42,6 +43,23 @@ optimizeDeps: { exclude: ["@otamasing/broadcast-shared"] },
 test: { server: { deps: { inline: ["@otamasing/broadcast-shared"] } } },
 ```
 
-## Releasing
+## Asset lists on the shared site (no app change needed)
 
-Change the files on a branch, merge to `main`, push a tag `vX.Y.Z`, then bump the `#vX.Y.Z` in both apps' `package.json`.
+`public/` is published on GitHub Pages at <https://rikinozomu.github.io/otamasing-broadcast-shared/> on every push to `main`
+(`.github/workflows/deploy.yml`). The apps read `manifest.json` from there when they start, so a list kept there
+reaches every app (compact, intro, predict, race-sim) without touching their repos:
+
+```json
+{ "silks": [ { "name": "Godolphin", "file": "silks/godolphin.png" } ] }
+```
+
+**Add or change silks:** put the PNG (396x336, transparent) in `public/silks/`, add `{ "name", "file" }` to `public/manifest.json`
+in A to Z order, open a PR (CI runs `npm run check`: every file exists, names unique and A to Z, no unlisted PNG), merge.
+The apps show it after the deploy finishes and the page reloads (a changed picture with the same file name may take up to
+10 minutes, GitHub Pages' cache; use a new file name to show it at once).
+
+Apps built with `VITE_SHARED_URL=<url>` read another copy instead (their e2e tests serve this package's own `public/`).
+
+## Releasing code
+
+Only code (components, lib, theme, fonts) needs a new version in the apps: merge to `main`, then bump the `#<commit>` in the apps' `package.json`. Asset lists in `public/` do not.
