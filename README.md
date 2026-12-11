@@ -8,15 +8,15 @@ logo, background video, weather icons, flags/centre badges, number and draw colo
 Both apps install it straight from GitHub by tag:
 
 ```json
-"@otamasing/broadcast-shared": "github:RikiNozomu/otamasing-broadcast-shared#v0.1.0"
+"@talkmazing/broadcast-shared": "github:RikiNozomu/otamasing-broadcast-shared#v0.1.0"
 ```
 
 ## What is inside
 
 | Import | What |
 |---|---|
-| `@otamasing/broadcast-shared/theme.css` | Tailwind v4 `@theme` tokens (colours, `font-display`, `font-body`) and `@source` for the shared components |
-| `@otamasing/broadcast-shared/fonts.css` | Otamasing Display / Otamasing Sans (Thai, English, Japanese) and IBM Plex Mono bold (draw / horse numbers) |
+| `@talkmazing/broadcast-shared/theme.css` | Tailwind v4 `@theme` tokens (colours, `font-display`, `font-body`) and `@source` for the shared components |
+| `@talkmazing/broadcast-shared/fonts.css` | Talkmazing Display / Talkmazing Sans (Thai, English, Japanese) and IBM Plex Mono bold (draw / horse numbers) |
 | `components/BgVideo` | สนทนาม้าซิ่ง navy tile background (an image strip moved by a transform, no video), kept in step from the clock |
 | `components/Logo` | all-white สนทนาม้าซิ่ง logo |
 | `components/WeatherLogo` | Figma weather logos (sunny, cloudy, rain, snow) |
@@ -34,13 +34,13 @@ The package is TypeScript source; the app's Vite compiles it. Each app needs:
 ```css
 /* src/styles/app.css */
 @import "tailwindcss";
-@import "@otamasing/broadcast-shared/theme.css";
+@import "@talkmazing/broadcast-shared/theme.css";
 ```
 
 ```ts
 // vite.config.ts
-optimizeDeps: { exclude: ["@otamasing/broadcast-shared"] },
-test: { server: { deps: { inline: ["@otamasing/broadcast-shared"] } } },
+optimizeDeps: { exclude: ["@talkmazing/broadcast-shared"] },
+test: { server: { deps: { inline: ["@talkmazing/broadcast-shared"] } } },
 ```
 
 ## Asset lists on the shared site (no app change needed)
