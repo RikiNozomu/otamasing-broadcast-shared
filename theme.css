@@ -1,6 +1,6 @@
 /*
- * The โอตะม้าซิ่ง broadcast tokens for Tailwind v4, and a @source so Tailwind picks up the classes used by the
- * shared components. Import it right after "tailwindcss":  @import "@otamasing/broadcast-shared/theme.css";
+ * The สนทนาม้าซิ่ง broadcast tokens for Tailwind v4, and a @source so Tailwind picks up the classes used by the
+ * shared components. Import it right after "tailwindcss":  @import "@talkmazing/broadcast-shared/theme.css";
  */
 @source "./src";
 
@@ -27,6 +27,6 @@
   --color-track: #2B3155;
   --color-home-date: #C8CCF5;
 
-  --font-display: "Otamasing Display", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Otamasing Sans", system-ui, sans-serif;
+  --font-display: "Talkmazing Display", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Talkmazing Sans", system-ui, sans-serif;
 }
